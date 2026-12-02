@@ -219,7 +219,7 @@ func TestMetadataAndPresenceIgnoreExplicitlySkippedFieldsInternally(t *testing.T
 func TestSnapshotCloneGuardsCoverNestedMutableShapesInternally(t *testing.T) {
 	t.Parallel()
 
-	if err := validateSnapshotValue(reflect.Value{}, "", nil); err != nil {
+	if err := validateSnapshotValue(reflect.Value{}, "", map[cloneVisit]bool{}); err != nil {
 		t.Fatalf("validateSnapshotValue(invalid) error = %v", err)
 	}
 	if err := validateSnapshotValue(

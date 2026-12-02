@@ -201,6 +201,10 @@ func Example_discoveryAndValidation() {
 		SearchPlaces: []string{"app.yaml"}, Mode: discover.SearchFirst,
 		Symlinks: discover.RejectSymlinks, Permissions: permissions,
 	})
+	if len(results) == 0 {
+		fmt.Println("no configuration discovered")
+		return
+	}
 	source, _ := filesystem.FromDiscovered(
 		results[0],
 		filesystem.Options{Name: "discovered", Priority: config.PriorityDiscoveredBase},

@@ -229,7 +229,7 @@ func TestTypedSnapshotClonesExportedFieldsWhenStructHasPrivateState(t *testing.T
 	}
 	first := snapshot.Value()
 	first.Labels["region"] = "mutated"
-	first.private = "mutated"
+	first.private = "mutated" //nolint:govet // unusedwrite: the write to the returned copy exercises snapshot isolation.
 	second := snapshot.Value()
 	if second.Labels["region"] != "eu" || second.private != "" {
 		t.Fatalf("second Snapshot.Value() = %#v, want isolated exported and private state", second)
@@ -253,7 +253,7 @@ func TestLoadDecodesTypedImmutableSnapshot(t *testing.T) {
 	}
 
 	first := snapshot.Value()
-	first.Name = "changed"
+	first.Name = "changed" //nolint:govet // unusedwrite: the write to the returned copy exercises snapshot isolation.
 	if got := snapshot.Value(); got.Name != "api" || got.Port != 8080 {
 		t.Fatalf("Snapshot.Value() = %#v", got)
 	}

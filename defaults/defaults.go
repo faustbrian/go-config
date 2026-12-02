@@ -253,6 +253,9 @@ func convert(input string, typeOf reflect.Type) (any, error) {
 			return nil, err
 		}
 		return normalizeJSON(value)
+	case reflect.Invalid, reflect.Uintptr, reflect.Complex64, reflect.Complex128, reflect.Array, reflect.Chan,
+		reflect.Func, reflect.Interface, reflect.Pointer, reflect.String, reflect.Struct, reflect.UnsafePointer:
+		fallthrough
 	default:
 		return nil, errors.New("unsupported default destination type")
 	}

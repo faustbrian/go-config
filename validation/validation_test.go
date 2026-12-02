@@ -97,7 +97,7 @@ func TestRunRecoversAndRedactsValidatorPanic(t *testing.T) {
 		func(context.Context, string) error { panic("canary-secret-value") },
 	)
 	var panicErr *validation.PanicError
-	if !errors.As(err, &panicErr) {
+	if err == nil || !errors.As(err, &panicErr) {
 		t.Fatalf("expected PanicError, got %T: %v", err, err)
 	}
 	if strings.Contains(err.Error(), "canary-secret-value") {
@@ -184,7 +184,7 @@ func TestRunRecoversAndRedactsSelfValidatorPanic(t *testing.T) {
 
 	err := validation.Run(context.Background(), panicValidated("value"))
 	var panicErr *validation.PanicError
-	if !errors.As(err, &panicErr) || panicErr.Operation != "self-validator" {
+	if err == nil || !errors.As(err, &panicErr) || panicErr.Operation != "self-validator" {
 		t.Fatalf("Run() panic error = %#v", panicErr)
 	}
 	if strings.Contains(err.Error(), "canary-secret-value") {

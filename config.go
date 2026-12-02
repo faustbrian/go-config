@@ -270,6 +270,11 @@ func isNilSource(source Source) bool {
 	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map,
 		reflect.Pointer, reflect.Slice:
 		return value.IsNil()
+	case reflect.Invalid, reflect.Bool, reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr,
+		reflect.Float32, reflect.Float64, reflect.Complex64, reflect.Complex128, reflect.Array, reflect.String,
+		reflect.Struct, reflect.UnsafePointer:
+		fallthrough
 	default:
 		return false
 	}
@@ -809,6 +814,9 @@ func (c *treeCanonicalizer) value(value any, path string, depth int) (any, error
 		reflect.Uint64, reflect.Uintptr, reflect.Float32, reflect.Float64,
 		reflect.String:
 		return value, nil
+	case reflect.Invalid, reflect.Complex64, reflect.Complex128, reflect.Array, reflect.Chan, reflect.Func,
+		reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice, reflect.Struct, reflect.UnsafePointer:
+		fallthrough
 	default:
 		return nil, &TreeValueError{Path: path, Type: typeOf.String()}
 	}
@@ -863,6 +871,11 @@ func validateSnapshotValue(
 		}
 		visiting[visit] = true
 		defer delete(visiting, visit)
+	case reflect.Invalid, reflect.Bool, reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr,
+		reflect.Float32, reflect.Float64, reflect.Complex64, reflect.Complex128, reflect.Array, reflect.Chan,
+		reflect.Func, reflect.Interface, reflect.String, reflect.Struct, reflect.UnsafePointer:
+		// Other values need no handling here.
 	}
 	if value.CanInterface() {
 		if validator, ok := value.Interface().(interface {
@@ -913,6 +926,10 @@ func validateSnapshotValue(
 		}
 	case reflect.Chan, reflect.Func, reflect.UnsafePointer:
 		return snapshotValueError(path, value.Type())
+	case reflect.Invalid, reflect.Bool, reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr,
+		reflect.Float32, reflect.Float64, reflect.Complex64, reflect.Complex128, reflect.String:
+		// Other values need no handling here.
 	}
 	return nil
 }
@@ -934,6 +951,10 @@ func typeContainsMutableReferences(typeOf reflect.Type) bool {
 				return true
 			}
 		}
+	case reflect.Invalid, reflect.Bool, reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr,
+		reflect.Float32, reflect.Float64, reflect.Complex64, reflect.Complex128, reflect.String:
+		// Other values need no handling here.
 	}
 	return false
 }
@@ -1019,6 +1040,11 @@ func cloneReflect(value reflect.Value) reflect.Value {
 			}
 		}
 		return clone
+	case reflect.Invalid, reflect.Bool, reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr,
+		reflect.Float32, reflect.Float64, reflect.Complex64, reflect.Complex128, reflect.Chan, reflect.Func,
+		reflect.String, reflect.UnsafePointer:
+		fallthrough
 	default:
 		return value
 	}

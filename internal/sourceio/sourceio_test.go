@@ -101,6 +101,9 @@ func TestFromFSValidatesAndReopensFiles(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Read() error = %v", err)
 	}
+	if filesystem["config.json"] == nil {
+		t.Fatal("config.json fixture is missing")
+	}
 	filesystem["config.json"].Data = []byte("second")
 	second, err := input.Read(context.Background(), 100)
 	if err != nil {

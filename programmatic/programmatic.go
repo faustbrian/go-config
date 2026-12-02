@@ -128,6 +128,9 @@ func (n *normalizer) value(value any, path string) (any, error) {
 		return items, nil
 	case reflect.Bool, reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64, reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr, reflect.Float32, reflect.Float64, reflect.String:
 		return value, nil
+	case reflect.Invalid, reflect.Complex64, reflect.Complex128, reflect.Chan, reflect.Func, reflect.Interface,
+		reflect.Pointer, reflect.Struct, reflect.UnsafePointer:
+		fallthrough
 	default:
 		return nil, fmt.Errorf("programmatic config at %q: unsupported value type %s", path, reflected.Type())
 	}

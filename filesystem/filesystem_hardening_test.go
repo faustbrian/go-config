@@ -335,15 +335,17 @@ func TestLocationSourcePreservesExistingOriginsAndMarksNull(t *testing.T) {
 func TestReaderSourceRejectsInternallyInvalidFormat(t *testing.T) {
 	t.Parallel()
 
-	source := &readerSource{
-		open: func(context.Context) (io.ReadCloser, error) {
-			return io.NopCloser(bytes.NewReader(nil)), nil
-		},
-		info:    config.SourceInfo{Name: "reader"},
-		options: Options{Name: "reader", Format: FormatTOML + 1},
-	}
-	if _, err := source.Load(context.Background()); err == nil {
-		t.Fatal("Load() error = nil")
+	for _, format := range []Format{FormatAuto, FormatTOML + 1} {
+		source := &readerSource{
+			open: func(context.Context) (io.ReadCloser, error) {
+				return io.NopCloser(bytes.NewReader(nil)), nil
+			},
+			info:    config.SourceInfo{Name: "reader"},
+			options: Options{Name: "reader", Format: format},
+		}
+		if _, err := source.Load(context.Background()); err == nil {
+			t.Fatalf("Load(format %d) error = nil", format)
+		}
 	}
 }
 

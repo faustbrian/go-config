@@ -226,6 +226,11 @@ func decodeValue(ctx context.Context, input any, destination reflect.Value, path
 		case reflect.Pointer, reflect.Map, reflect.Slice, reflect.Interface:
 			destination.SetZero()
 			return nil
+		case reflect.Invalid, reflect.Bool, reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+			reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr,
+			reflect.Float32, reflect.Float64, reflect.Complex64, reflect.Complex128, reflect.Array, reflect.Chan,
+			reflect.Func, reflect.String, reflect.Struct, reflect.UnsafePointer:
+			fallthrough
 		default:
 			return fieldError(path, destination.Type().String(), input, nil)
 		}
@@ -329,6 +334,9 @@ func decodeValue(ctx context.Context, input any, destination reflect.Value, path
 		destination.SetFloat(value)
 	case reflect.Interface:
 		destination.Set(reflect.ValueOf(cloneUntyped(input)))
+	case reflect.Invalid, reflect.Uintptr, reflect.Complex64, reflect.Complex128, reflect.Array, reflect.Chan,
+		reflect.Func, reflect.Pointer, reflect.UnsafePointer:
+		fallthrough
 	default:
 		return fieldError(path, destination.Type().String(), input, nil)
 	}
@@ -574,6 +582,11 @@ func describe(value any) string {
 		return "object"
 	case reflect.Slice, reflect.Array:
 		return "array"
+	case reflect.Invalid, reflect.Bool, reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr,
+		reflect.Float32, reflect.Float64, reflect.Complex64, reflect.Complex128, reflect.Chan, reflect.Func,
+		reflect.Interface, reflect.Pointer, reflect.String, reflect.Struct, reflect.UnsafePointer:
+		fallthrough
 	default:
 		return reflect.TypeOf(value).String()
 	}

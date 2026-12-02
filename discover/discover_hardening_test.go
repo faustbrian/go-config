@@ -668,7 +668,7 @@ func TestInspectHandlesMissingDirectoryBrokenLinkAndNonRegularFile(t *testing.T)
 	if err != nil {
 		t.Fatalf("validate() error = %v", err)
 	}
-	listener, err := net.Listen("unix", socket)
+	listener, err := (&net.ListenConfig{}).Listen(context.Background(), "unix", socket)
 	if err != nil {
 		t.Fatalf("Listen() error = %v", err)
 	}

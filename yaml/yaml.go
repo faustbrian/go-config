@@ -289,6 +289,8 @@ func convert(
 		return items, nil
 	case yamlv4.ScalarNode:
 		return scalar(node)
+	case yamlv4.DocumentNode, yamlv4.StreamNode:
+		fallthrough
 	default:
 		return nil, parseError(node.Line, node.Column, errors.New("unsupported node"))
 	}
