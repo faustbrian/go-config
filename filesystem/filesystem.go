@@ -322,6 +322,8 @@ func fromFS(filesystem fs.FS, path, location string, options Options) (config.So
 				MaxKeys:  options.Limits.MaxKeys,
 			},
 		})
+	case FormatAuto:
+		// Other values need no handling here.
 	}
 	if err != nil {
 		return nil, err
@@ -449,10 +451,12 @@ func (s *readerSource) Load(ctx context.Context) (config.Document, error) {
 				MaxKeys: s.options.Limits.MaxKeys,
 			},
 		})
+	case FormatAuto:
+		fallthrough
 	default:
 		return config.Document{}, errors.New("filesystem reader format is invalid")
 	}
 	// Reader validates the format and limits before constructing this source,
 	// so the corresponding in-memory parser cannot reject its options.
-	return parser.Load(ctx)
+	return parser.Load(ctx) //nolint:nilaway // Reader checked the name, format and limits that the format constructors validate, so the constructor above cannot fail.
 }

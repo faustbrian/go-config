@@ -2,7 +2,7 @@ package decode
 
 import (
 	"fmt"
-	"reflect"
+	"slices"
 	"testing"
 )
 
@@ -16,7 +16,7 @@ func TestFlattenErrorsPreservesWrappedStructuredFailures(t *testing.T) {
 		fmt.Errorf("wrapped aggregate: %w", &Errors{Fields: []*FieldError{second}}),
 	})
 	want := []*FieldError{first, second}
-	if !reflect.DeepEqual(got, want) {
+	if !slices.Equal(got, want) {
 		t.Fatalf("flattenErrors() = %#v, want %#v", got, want)
 	}
 }

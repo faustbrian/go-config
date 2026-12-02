@@ -73,7 +73,7 @@ func TestIntoRecoversAndRedactsTextUnmarshalerPanic(t *testing.T) {
 	var destination settings
 	err := decode.Into(map[string]any{"token": "sensitive"}, &destination)
 	var panicErr *decode.PanicError
-	if !errors.As(err, &panicErr) {
+	if err == nil || !errors.As(err, &panicErr) {
 		t.Fatalf("expected PanicError, got %T: %v", err, err)
 	}
 	if strings.Contains(err.Error(), "canary-secret-value") || strings.Contains(err.Error(), "sensitive") {
@@ -448,7 +448,7 @@ func TestIntoReportsScalarHookFailuresSafely(t *testing.T) {
 		t.Fatalf("Into() error = %T %#v", err, err)
 	}
 	var panicErr *decode.PanicError
-	if !errors.As(err, &panicErr) || panicErr.Operation != "value unmarshaler" {
+	if err == nil || !errors.As(err, &panicErr) || panicErr.Operation != "value unmarshaler" {
 		t.Fatalf("Into() panic error = %#v", panicErr)
 	}
 	if !errors.Is(err, errValueRejected) {

@@ -5,6 +5,12 @@ and releases use Semantic Versioning.
 
 ## Unreleased
 
+### Changed
+
+- List every `reflect.Kind`, case mode, file format and YAML node kind
+  explicitly in their switches for the Golib lint floor. Loading, decoding
+  and validation results are unchanged.
+
 ## 3.1.0 - 2026-10-30
 
 ### Added

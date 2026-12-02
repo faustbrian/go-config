@@ -491,6 +491,9 @@ func convert(input string, typeOf reflect.Type) (any, error) {
 			return nil, err
 		}
 		return convertJSON(value, typeOf)
+	case reflect.Invalid, reflect.Uintptr, reflect.Complex64, reflect.Complex128, reflect.Array, reflect.Chan,
+		reflect.Func, reflect.Interface, reflect.Pointer, reflect.String, reflect.Struct, reflect.UnsafePointer:
+		fallthrough
 	default:
 		return nil, fmt.Errorf("unsupported environment destination type")
 	}
@@ -589,6 +592,9 @@ func convertJSON(value any, typeOf reflect.Type) (any, error) {
 			return strconv.ParseInt(number.String(), 10, 64)
 		}
 		return value, nil
+	case reflect.Invalid, reflect.Uintptr, reflect.Complex64, reflect.Complex128, reflect.Array, reflect.Chan,
+		reflect.Func, reflect.Pointer, reflect.Struct, reflect.UnsafePointer:
+		fallthrough
 	default:
 		return nil, errors.New("unsupported JSON collection element type")
 	}
@@ -620,6 +626,8 @@ func caseInsensitive(mode CaseMode, goos string) bool {
 		return true
 	case CaseNative:
 		return goos == "windows"
+	case CaseSensitive:
+		fallthrough
 	default:
 		return false
 	}

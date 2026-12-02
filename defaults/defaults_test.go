@@ -233,7 +233,7 @@ func TestDefaultErrorsAreTypedAndDoNotExposeInput(t *testing.T) {
 	if defaultErr.Path != "count" || defaultErr.Expected != "int" || defaultErr.Unwrap() == nil {
 		t.Fatalf("defaults.Error = %#v", defaultErr)
 	}
-	if strings.Contains(err.Error(), "canary-secret-value") {
+	if err == nil || strings.Contains(err.Error(), "canary-secret-value") {
 		t.Fatalf("defaults.Error leaked input: %q", err)
 	}
 	if defaultErr.Cause == nil || strings.Contains(defaultErr.Cause.Error(), "canary-secret-value") ||

@@ -4,6 +4,11 @@ All notable changes follow Keep a Changelog and semantic versioning.
 
 ## Unreleased
 
+### Changed
+
+- List every `reflect.Kind` explicitly in the nil-dependency check for the
+  Golib lint floor. Behavior is unchanged.
+
 ### Documentation
 
 - Record that root snapshots from go-config v3.1.0 or later carry no
