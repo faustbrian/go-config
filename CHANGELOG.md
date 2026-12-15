@@ -5,6 +5,13 @@ and releases use Semantic Versioning.
 
 ## Unreleased
 
+### Added
+
+- Add the `app` package. `app.Load[T](ctx, app.Options{DotenvPath, Prefix})`
+  loads `default` tags, then an optional dotenv file, then the process
+  environment in the standard precedence and returns the decoded value, so a
+  quickstart needs only the root and `app` imports.
+
 ### Changed
 
 - List every `reflect.Kind`, case mode, file format and YAML node kind

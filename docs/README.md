@@ -10,6 +10,7 @@
 - [Testing helpers (`configtest`)](https://pkg.go.dev/github.com/faustbrian/go-config/v3/configtest)
 - [Testing-helper example](../examples/testing/main.go)
 - [API](api.md)
+- [One-call loader (`app`)](https://pkg.go.dev/github.com/faustbrian/go-config/v3/app)
 - [Service adapter API](https://pkg.go.dev/github.com/faustbrian/go-config/v3/adapters/service)
 - [Sources and formats](sources.md)
 - [Examples](examples.md)

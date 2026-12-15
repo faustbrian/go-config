@@ -30,7 +30,43 @@ application reads configuration directly from AWS Secrets Manager. Root-v3
 applications use its v3 line; its v2 line builds on root v2. See the
 [migration guide](docs/migration.md#to-v3).
 
-## Five-minute quickstart
+## Quickstart
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	config "github.com/faustbrian/go-config/v3"
+	"github.com/faustbrian/go-config/v3/app"
+)
+
+type Settings struct {
+	Host  string        `config:"host" env:"HOST" default:"127.0.0.1"`
+	Port  int           `config:"port" env:"PORT" default:"8080"`
+	Token config.Secret `config:"token,secret" env:"TOKEN"`
+}
+
+func main() {
+	settings, err := app.Load[Settings](context.Background(), app.Options{
+		DotenvPath: ".env",
+		Prefix:     "APP_",
+	})
+	if err != nil {
+		panic(err)
+	}
+	fmt.Printf("%s:%d token=%s\n", settings.Host, settings.Port, settings.Token)
+}
+```
+
+`app.Load` applies the `default` tags, then `.env` when the file exists, then
+the process environment, so `APP_PORT=9443` in either place sets `Port`. Use
+the explicit plan below when you need files, overrides, validators or
+provenance.
+
+## Explicit source plans
 
 ```go
 package main
