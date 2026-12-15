@@ -36,7 +36,10 @@ type Options struct {
 	// returned. Relative paths resolve against the working directory.
 	DotenvPath string
 	// Prefix precedes generated names in both the dotenv file and the process
-	// environment, such as "APP_"; empty uses the `env` tags unprefixed.
+	// environment, such as "APP_". With an empty Prefix, `env` tags are used
+	// unprefixed and fields without an `env` tag map to generated unprefixed
+	// names too, so a field Path reads PATH. Set a prefix to keep unrelated
+	// process variables out of the configuration.
 	Prefix string
 }
 

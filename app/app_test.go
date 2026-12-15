@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -77,9 +78,13 @@ func TestLoadSkipsMissingDotenv(t *testing.T) {
 }
 
 func TestLoadReturnsDotenvAndDecodeErrors(t *testing.T) {
-	malformed := writeDotenv(t, "this is not dotenv\n")
-	if _, err := app.Load[settings](context.Background(), app.Options{DotenvPath: malformed, Prefix: prefix}); err == nil {
+	malformed := writeDotenv(t, prefix+"TOKEN supersecret\n")
+	_, err := app.Load[settings](context.Background(), app.Options{DotenvPath: malformed, Prefix: prefix})
+	if err == nil {
 		t.Fatal("Load(malformed dotenv) error = nil")
+	}
+	if strings.Contains(err.Error(), "supersecret") {
+		t.Fatalf("Load(malformed dotenv) error leaks the line: %q", err)
 	}
 
 	t.Setenv(prefix+"PORT", "not-a-port")
