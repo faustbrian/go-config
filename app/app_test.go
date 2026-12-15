@@ -95,6 +95,34 @@ func TestLoadRejectsBlankDotenvPath(t *testing.T) {
 	}
 }
 
+func TestLoadResolvesRelativeDotenvPath(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "local.env"), []byte(prefix+"HOST=relative\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(dir)
+
+	got, err := app.Load[settings](context.Background(), app.Options{DotenvPath: "local.env", Prefix: prefix})
+	if err != nil || got.Host != "relative" {
+		t.Fatalf("Load() = %+v, %v", got, err)
+	}
+}
+
+func TestLoadRejectsInvalidSchemasAndPrefixes(t *testing.T) {
+	if _, err := app.Load[int](context.Background(), app.Options{}); err == nil {
+		t.Fatal("Load[int]() error = nil, want a non-struct schema error")
+	}
+	path := writeDotenv(t, "")
+	for name, options := range map[string]app.Options{
+		"environment": {Prefix: "bad-prefix"},
+		"dotenv":      {Prefix: "bad-prefix", DotenvPath: path},
+	} {
+		if _, err := app.Load[settings](context.Background(), options); err == nil {
+			t.Fatalf("Load(%s invalid prefix) error = nil", name)
+		}
+	}
+}
+
 func TestLoadHonorsCanceledContext(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()

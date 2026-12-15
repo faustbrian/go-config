@@ -66,11 +66,11 @@ func plan[T any](options Options) (config.Plan, error) {
 		if strings.TrimSpace(options.DotenvPath) == "" {
 			return config.Plan{}, fmt.Errorf("%w: DotenvPath must not be blank", ErrInvalidOptions)
 		}
-		path, err := filepath.Abs(options.DotenvPath)
-		if err != nil {
-			return config.Plan{}, fmt.Errorf("%w: DotenvPath: %w", ErrInvalidOptions, err)
+		dir, name := filepath.Split(filepath.Clean(options.DotenvPath))
+		if dir == "" {
+			dir = "."
 		}
-		dotenvSource, err := dotenv.FromFSFor[T](os.DirFS(filepath.Dir(path)), filepath.Base(path), dotenv.Options{
+		dotenvSource, err := dotenv.FromFSFor[T](os.DirFS(dir), name, dotenv.Options{
 			Name: DotenvSource, Optional: true, Prefix: options.Prefix,
 		})
 		if err != nil {
