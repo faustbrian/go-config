@@ -86,6 +86,12 @@ recursive object merge, replacement, null, delete, and conflict semantics.
 `fstest.MapFS` fixtures, plans, snapshots, origin assertions, and `DiffSecrets`
 for redacted secret comparisons in test failures.
 
+`app.Load[T](ctx, app.Options{DotenvPath, Prefix})` is the one-call loader:
+it applies `default` tags, then the dotenv file when it exists, then the process
+environment, in the `NewDefaultPlan` order, and returns the decoded value. An
+empty `DotenvPath` skips dotenv. Build a plan directly for files, overrides,
+validators, snapshots or provenance.
+
 `adapters/service.New[T]` constructs a command-scoped `service` loader from the
 default precedence model. Import the package as `configservice` for its
 target-oriented API. `Options.Local` must explicitly permit a filesystem-backed
