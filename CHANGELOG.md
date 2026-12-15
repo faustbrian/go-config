@@ -5,6 +5,8 @@ and releases use Semantic Versioning.
 
 ## Unreleased
 
+## 3.2.0 - 2026-12-15
+
 ### Added
 
 - Add the `app` package. `app.Load[T](ctx, app.Options{DotenvPath, Prefix})`
