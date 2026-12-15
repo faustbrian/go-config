@@ -10,6 +10,20 @@ separately pins RFC errata and the official YAML and TOML specification tag
 feeds. Parser dependencies are implementation inputs and are not treated as
 normative sources or independent peers.
 
+## Authority reviews
+
+`monitoring.json` records the date of the last authority review. Each review
+is listed here with what changed.
+
+- 2026-12-15, independent correctness review: re-attested. The RFC 8259
+  errata page hash changed because erratum 9095 (section 11, the media type
+  charset note) moved from Reported to Held for Document Update on
+  2026-12-02. `go-config` never handles media types, so the erratum has no
+  effect. All other RFC 8259 errata are unchanged since 2026-08-30 (5
+  Verified, 3 Held, 8 Rejected), and none affects the JSON profile. No code or
+  decision-record change was needed. The YAML and TOML authorities were
+  unchanged.
+
 ## Decision bindings
 
 | Decision | Executable evidence |

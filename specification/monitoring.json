@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-08-30",
+  "reviewed_at": "2026-12-15",
   "review_interval_days": 90,
   "authorities": [
     {
@@ -18,7 +18,7 @@
       "kind": "errata",
       "version": "",
       "url": "https://errata.rfc-editor.org/search/?rfc_number=8259&presentation=records",
-      "sha256": "5819db2e0233addf17ed540db88cf92cbefda5a60c38877e0d4cbf6b876b7cf4",
+      "sha256": "41d580ba3fbe2147b00e8197897d7a36a38cae16e56d4bf05b50b314f1de5933",
       "specifications": [
         "RFC 8259 The JavaScript Object Notation (JSON) Data Interchange Format"
       ]
