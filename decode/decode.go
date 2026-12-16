@@ -168,7 +168,7 @@ func IntoContext(ctx context.Context, tree map[string]any, destination any) erro
 
 // Value atomically decodes one format-independent value into destination.
 func Value(input any, destination any) error {
-	return ValueContext(context.Background(), input, destination)
+	return ValueContext(context.Background(), input, destination) //glippy:ignore-line context/no-background -- compatibility wrapper for callers without a context; ValueContext is the context-taking form
 }
 
 // ValueContext decodes into a zero candidate and commits destination only on

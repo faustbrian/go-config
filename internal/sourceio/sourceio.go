@@ -41,7 +41,7 @@ func ContextReader(ctx context.Context, data []byte) io.Reader {
 }
 
 type contextReader struct {
-	ctx    context.Context
+	ctx    context.Context //glippy:ignore-line context/no-stored-context -- adapts one call's context to io.Reader, which has no context parameter
 	reader *bytes.Reader
 }
 
@@ -305,7 +305,7 @@ func closeInput(ctx context.Context, reader io.Closer) (err error) {
 	}()
 	if contextual, ok := reader.(config.ContextCloser); ok {
 		cleanupCtx, cancel := context.WithTimeout(
-			context.WithoutCancel(ctx),
+			context.WithoutCancel(ctx), //glippy:ignore-line context/no-background -- bounded close after the caller is canceled, so the source is still released
 			closeTimeout,
 		)
 		defer cancel()
