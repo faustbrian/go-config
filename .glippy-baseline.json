@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "adapters/service/example_test.go",
+      "message_key": "nil-dereference",
+      "source_fingerprint": "160814d6d22410acf2eb7809e3bf8b7d3af3d33ae1e52292582cd7225593ddc4",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "configtest/configtest_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "db7e1da3613df90633542784ab228bc726b3e6898fee7c59742e7382a0024c72",
+      "count": 1
+    },
+    {
+      "rule_id": "error-type-assertion",
+      "path": "decode/decode.go",
+      "message_key": "error-type-assertion",
+      "source_fingerprint": "e3ac893b0be50f68ecc0b236dbcccd4e0a5a45a5bd35b0c32d097f061e81567a",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "defaults/defaults_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "f58aaf445116a23c5be3d5bb47909c532ae17330b5f520719a0ccd267a26f964",
+      "count": 1
+    },
+    {
+      "rule_id": "redundant-bool-comparison",
+      "path": "discover/discover_test.go",
+      "message_key": "omit-comparison",
+      "source_fingerprint": "3337dbcc9b468e7d215f35378579bbe4a2f860336d4cc45b25cca100567e7e38",
+      "count": 1
+    },
+    {
+      "rule_id": "redundant-bool-comparison",
+      "path": "discover/discover_test.go",
+      "message_key": "omit-comparison",
+      "source_fingerprint": "d07ffc010a7325b92ce5be932835af2784b504d86b751b060bc1b33f126b9789",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "dotenv/dotenv.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "5de313746de1920da0a1064370f58bf9e941cd6e2bbf48a8b084790ade4429bb",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "examples_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "4018fddbec6a802a3f47115f412bc818f5125c0cdecfbd0f1490cac31556236c",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "examples_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "77564699c5c83c226e664d9020f04619f725ccb287fbdd07cc83184f29faf068",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "examples_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "b2c26e8d225095216de78ab1195b7e8c07ed5044690165eb4b5d36e21c26588b",
+      "count": 2
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "examples_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "bb8877398621a9005a2dcdf27b4f2c07ecfd2e1adeb37eaa1cfce876413ccf5c",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "examples_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "d068270730dfaa10b63941f17fc52d745049d2991342efd8a9409a7bced7eb13",
+      "count": 2
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "examples_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "f9a4becc13567ebdcf10c30424eba169e93a6859716d0b8e0c01f26973af2b02",
+      "count": 2
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "examples_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "fc36c7dcca8facc0c668f0f9532eac47938cf792f4bf43f94985fff25bb6c2b5",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "filesystem/discovered_root_failure_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "6bf0f1dab8f5d90be28c066b460de8a1847c167a348190238cd2afe9f8e93a75",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "filesystem/filesystem.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "89abd96bec23a4f237e6d8ef7f2b4768a11fb4ac7135d97d3ad051fbf11bcd17",
+      "count": 1
+    },
+    {
+      "rule_id": "error-type-assertion",
+      "path": "internal/safeerror/safeerror.go",
+      "message_key": "error-type-assertion",
+      "source_fingerprint": "84b09d92eae84a10a005e900256212158a091e8dfcdbed008e419e264741dcd5",
+      "count": 1
+    },
+    {
+      "rule_id": "error-type-assertion",
+      "path": "internal/sourceio/sourceio.go",
+      "message_key": "error-type-assertion",
+      "source_fingerprint": "53a14fff08b8d0afe23887dd08b2fae841c4ea1ecbc7e010bac6cb605ea776b9",
+      "count": 1
+    },
+    {
+      "rule_id": "error-type-assertion",
+      "path": "internal/sourceio/sourceio.go",
+      "message_key": "error-type-assertion",
+      "source_fingerprint": "fddf2183dd16dcb5d1c95f17a5ffcb092f49522fc7b9fa6317c0d267b75a655b",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "internal/sourceio/sourceio.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "34bcd60b103f0aa85aba0815a00326f97e0f4e89ca2a3d0df1270f2f6790caa7",
+      "count": 1
+    },
+    {
+      "rule_id": "sentinel-error-comparison",
+      "path": "internal/sourceio/sourceio.go",
+      "message_key": "sentinel-comparison",
+      "source_fingerprint": "221cd449d118fb4e9a8a4351bc63a9529f5d359232adadcbeb85dec950d8d68a",
+      "count": 1
+    },
+    {
+      "rule_id": "sentinel-error-comparison",
+      "path": "internal/sourceio/sourceio.go",
+      "message_key": "sentinel-comparison",
+      "source_fingerprint": "3a9c3fd05d00bdbe64fd063ddd41c1ba268167f800b64109c511539e481a379d",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "metadata_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "9bdc719e972c444204ba0214d63237b94a1266068a4fc7a1bc530fe4a66bda3b",
+      "count": 4
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "metadata_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "e11dab75540a2ee2506c5a0edf8bf36d642370322ff1fe6981156a63f35d6d51",
+      "count": 1
+    },
+    {
+      "rule_id": "error-type-assertion",
+      "path": "validation/validation.go",
+      "message_key": "error-type-assertion",
+      "source_fingerprint": "e3ac893b0be50f68ecc0b236dbcccd4e0a5a45a5bd35b0c32d097f061e81567a",
+      "count": 1
+    }
+  ]
+}
