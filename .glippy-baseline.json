@@ -9,10 +9,24 @@
       "count": 1
     },
     {
+      "rule_id": "context/no-stored-context",
+      "path": "config.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "e9156a7b8ddc58f8673960f03c4e2483dd2f7edfe8692bce086ec371ba6db9ab",
+      "count": 1
+    },
+    {
       "rule_id": "nil-flow",
       "path": "configtest/configtest_test.go",
       "message_key": "nil-field-access",
       "source_fingerprint": "db7e1da3613df90633542784ab228bc726b3e6898fee7c59742e7382a0024c72",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "decode/decode.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "8a8d02add1ddd8d67245abd6ec05faa3a70b5799bf99302631553c42449797b2",
       "count": 1
     },
     {
@@ -49,6 +63,69 @@
       "message_key": "nil-method-call",
       "source_fingerprint": "5de313746de1920da0a1064370f58bf9e941cd6e2bbf48a8b084790ade4429bb",
       "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "examples/discovery/main.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "55f8d7b59799085fb05a85b0e4cab8f2c92fabde83009292d70baf7f4a9dda04",
+      "count": 2
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/discovery/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "3cf5c47f67a7a35b29790eb521b0f3dcd35e3dd89759a03d17aaee4738606d9c",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/discovery/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/discovery/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "b0e92fb493ecabaf28510a2574f661d886266ff2f4975d2b36610417adba7f61",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "examples/quickstart/main.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "55f8d7b59799085fb05a85b0e4cab8f2c92fabde83009292d70baf7f4a9dda04",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/quickstart/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "3cf5c47f67a7a35b29790eb521b0f3dcd35e3dd89759a03d17aaee4738606d9c",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/quickstart/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "examples/testing/main.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "55f8d7b59799085fb05a85b0e4cab8f2c92fabde83009292d70baf7f4a9dda04",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/testing/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 3
     },
     {
       "rule_id": "nil-flow",
@@ -118,6 +195,20 @@
       "path": "internal/safeerror/safeerror.go",
       "message_key": "error-type-assertion",
       "source_fingerprint": "84b09d92eae84a10a005e900256212158a091e8dfcdbed008e419e264741dcd5",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "internal/sourceio/sourceio.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "37a9d1c514fa8169d637d0f42f83bdbc769d1141d5acce2cbb132516a7528901",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-stored-context",
+      "path": "internal/sourceio/sourceio.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "66535a89bcbfb735901ec9e7f9bbde89a3aa5ede8ba8e7ada13a28ccd0f6b95e",
       "count": 1
     },
     {
