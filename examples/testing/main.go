@@ -21,15 +21,15 @@ func main() {
 		environment.Options{Name: "test-environment"},
 	)
 	if err != nil {
-		panic(err)
+		panic(err) //glippy:ignore-line lifecycle/no-process-control -- example main: fails fast on setup errors as the process entrypoint
 	}
 	plan, err := config.NewPlan(source)
 	if err != nil {
-		panic(err)
+		panic(err) //glippy:ignore-line lifecycle/no-process-control -- example main: fails fast on setup errors as the process entrypoint
 	}
-	snapshot, err := config.Load[settings](context.Background(), plan)
+	snapshot, err := config.Load[settings](context.Background(), plan) //glippy:ignore-line context/no-background -- example main: the process entrypoint owns the root context
 	if err != nil {
-		panic(err)
+		panic(err) //glippy:ignore-line lifecycle/no-process-control -- example main: fails fast on setup errors as the process entrypoint
 	}
 	fmt.Println(snapshot.Value().Port)
 }

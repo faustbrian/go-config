@@ -715,7 +715,7 @@ type treeVisit struct {
 }
 
 type treeCanonicalizer struct {
-	ctx      context.Context
+	ctx      context.Context //glippy:ignore-line context/no-stored-context -- per-call canonicalizer state that lives only for one Load call
 	visiting map[treeVisit]bool
 	keys     []struct{}
 	items    int

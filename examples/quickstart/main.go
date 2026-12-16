@@ -42,7 +42,7 @@ func main() {
 	}))
 
 	snapshot, err := config.LoadWithValidators(
-		context.Background(),
+		context.Background(), //glippy:ignore-line context/no-background -- example main: the process entrypoint owns the root context
 		plan,
 		func(_ context.Context, value settings) error {
 			if value.Port < 1 || value.Port > 65535 {
@@ -52,7 +52,7 @@ func main() {
 		},
 	)
 	if err != nil {
-		panic(err)
+		panic(err) //glippy:ignore-line lifecycle/no-process-control -- example main: fails fast on setup errors as the process entrypoint
 	}
 	value := snapshot.Value()
 	origin, _ := snapshot.Origin("port")
@@ -61,7 +61,7 @@ func main() {
 
 func must[T any](value T, err error) T {
 	if err != nil {
-		panic(err)
+		panic(err) //glippy:ignore-line lifecycle/no-process-control -- example main: fails fast on setup errors as the process entrypoint
 	}
 	return value
 }
