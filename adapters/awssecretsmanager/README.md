@@ -128,10 +128,6 @@ the caller-configured client. See [compatibility](docs/compatibility.md),
 
 ## Documentation
 
-For shared package selection, ownership, construction, and lifecycle guidance,
-see the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Foundations family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
-
 - [API](docs/api.md)
 - [Adoption](docs/adoption.md)
 - [Architecture](docs/architecture.md)
@@ -146,9 +142,7 @@ and its [Foundations family](https://github.com/faustbrian/go-library-tools/blob
 
 ## Development
 
-```console
-make check
-```
+Run `scripts/check.sh` from the repository root for the same checks CI runs.
 
 ## Testing helpers
 
