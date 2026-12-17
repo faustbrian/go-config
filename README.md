@@ -2,8 +2,6 @@
 
 [![CI](https://github.com/faustbrian/go-config/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-config/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-config/actions/workflows/ci.yml)
-[![Mutation](https://img.shields.io/badge/mutation-local_or_scheduled-blue)](CONTRIBUTING.md#verification)
-[![Documentation](https://img.shields.io/badge/docs-structural_checks_in_CI-blue)](docs/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-config/v3.svg)](https://pkg.go.dev/github.com/faustbrian/go-config/v3)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-config?sort=semver)](https://github.com/faustbrian/go-config/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
@@ -179,10 +177,6 @@ does not already materialize the secret as an environment variable or file.
 
 ## Documentation
 
-For shared package selection, ownership, construction, and lifecycle guidance,
-see the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Foundations family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
-
 Use the [documentation index](docs/README.md) for formats, layering,
 discovery, Kubernetes, security, migration, and package-author guidance.
 Observable structured-format choices are recorded in the
@@ -208,10 +202,9 @@ credentials, retries, and refresh scheduling with the caller.
 ## Development
 
 Use Go 1.27.2 for development; the public minimum remains Go 1.27.0.
-`make check` and `make ci` run bounded local checks with the public pinned
-verifier. Use `make check-full` for full assurance and online specification
-checks. See [CONTRIBUTING.md](CONTRIBUTING.md) for standalone Go tests,
-focused fuzzing, optional mutation and selected integration/release qualification.
+Run `scripts/check.sh` for the same checks CI runs. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for standalone Go tests, focused fuzzing and
+selected integration checks.
 
 ## License
 

@@ -35,9 +35,9 @@ race tests, fuzz smoke, and API comparison.
 ## Performance budgets
 
 The committed benchmark classes cover plan load, decode, merge, validation, and
-a 10,000-key JSON document. Select the configured benchmarks through
-`make check-full` for performance-sensitive changes and scheduled/release
-assurance; ordinary bounded checks do not run that campaign.
+a 10,000-key JSON document. Run them with
+`go test -run '^$' -bench . -benchtime=100ms ./...` for performance-sensitive
+changes; CI does not run them.
 On an Apple M4 Max reference run, the 10,000-key parser processed about
 36 MB/s; machine-specific values are evidence, not a guarantee.
 
